@@ -440,7 +440,9 @@ class PlatformApplicationModule {
                 putCachePremium = get(),
                 windowCoroutineScope = get(),
                 // Desktop builds unlock premium features without a license.
-                withoutPurchase = Premium.INCLUDED,
+                // Keyguard Unlocked: report PURCHASED, not INCLUDED, so the
+                // gates that match PURCHASED exactly (relay pairing) open too.
+                withoutPurchase = Premium.PURCHASED,
             )
         }
 
